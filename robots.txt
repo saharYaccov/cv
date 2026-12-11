@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saharyaccov.github.io/cv/sitemap.xml
