@@ -33,18 +33,6 @@
     });
   })();
 
-  /* Email links are assembled from split attributes to reduce casual scraping. */
-  (function emailModule() {
-    selectAll("a.js-email").forEach((link) => {
-      const user = link.dataset.user;
-      const domain = link.dataset.domain;
-      if (!user || !domain) return;
-      const address = user + "@" + domain;
-      link.href = "mailto:" + address;
-      link.removeAttribute("aria-disabled");
-    });
-  })();
-
   /* Top scroll progress indicator. */
   (function progressModule() {
     const bar = select("#scroll-progress-bar");

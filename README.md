@@ -46,7 +46,7 @@ Then open a pull request into `main`, review and merge it, and enable GitHub Pag
 
 - Review any existing CV PDF files in the repository before enabling Pages. The supplied archive contained two older PDFs; they were deliberately not copied into this website because their contents were not reviewed against the public-data restrictions. Do not publish them unless you confirm they contain only approved information.
 - The site uses the supplied portrait image. Replace it with another image by keeping the same path (`assets/img/profile.png`) or updating the HTML dimensions and path.
-- The profile email is assembled into `mailto:` links in JavaScript from split HTML data attributes.
+- Email links use standard, visible `mailto:` addresses.
 - Internal links are relative so the site works at `https://saharyaccov.github.io/cv/`.
 - Details that could not be confirmed from the supplied repository files are listed in `THINGS-TO-FILL-IN.md`.
 

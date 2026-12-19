@@ -7,7 +7,7 @@ This audit covers the website files in this folder. The two older PDF files in t
 - **Name:** Sahar Yaccov appears in page titles, shared site branding and footer, the landing and CV headings, the profile image alt text, and the landing-page Person JSON-LD.
 - **Location:** Yokneam Illit, Israel appears on the landing page, About page, Contact page, CV, footer, and Person JSON-LD. No street address or postal code is included.
 - **Phone:** `052-489-4066` appears in the shared contact area, Contact page, and CV. The clickable phone link uses `tel:+972524894066`.
-- **Email:** The username and mail host are split into HTML data attributes and assembled into `mailto:` links in `assets/js/main.js`. The full address is not written as a literal in page source.
+- **Email:** The public email address appears in standard `mailto:` links and on the Contact page.
 - **LinkedIn:** The approved profile URL appears in the shared contact links, Contact page, CV, and the Person JSON-LD `sameAs` list.
 - **GitHub:** The approved profile and repository URLs appear in navigation/footer links, project and dashboard cards, Contact page, CV, and the Person JSON-LD `sameAs` list.
 - **Education:** The B.Sc. specialization and overall average `87.09`, relevant course names, and M.Sc. status (`in progress`) appear on the landing, About, Research, and CV pages. No per-course grades or M.Sc. grades are included.
