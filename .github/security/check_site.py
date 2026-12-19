@@ -29,7 +29,10 @@ class PageCheck(HTMLParser):
             policy = attrs.get("content") or ""
             self.csp = all(part in policy for part in (
                 "default-src 'self'", "script-src 'self'", "object-src 'none'",
-                "base-uri 'self'", "form-action 'none'", "frame-src 'none'"))
+                "base-uri 'none'", "form-action 'none'", "frame-src 'none'",
+                "script-src-attr 'none'", "style-src-attr 'none'",
+                "require-trusted-types-for 'script'", "trusted-types 'none'",
+                "upgrade-insecure-requests"))
             if "'unsafe-eval'" in policy or "'unsafe-inline'" in policy:
                 self.fail("unsafe CSP directive")
         if tag in {"iframe", "object", "embed", "base", "form"}:
@@ -69,7 +72,7 @@ for path in [*ROOT.glob("*.html"), *(ROOT / "assets").rglob("*")]:
     content = path.read_text(encoding="utf-8")
     if any(pattern.search(content) for pattern in SECRET_PATTERNS):
         errors.append(f"{path.relative_to(ROOT)}: possible credential")
-    if path.suffix.lower() == ".js" and re.search(r"\b(?:eval\s*\(|new\s+Function\s*\(|document\.write\s*\()|\.innerHTML\s*=", content):
+    if path.suffix.lower() == ".js" and re.search(r"\b(?:eval\s*\(|new\s+Function\s*\(|document\.write\s*\()|\.(?:innerHTML|outerHTML)\s*=|\.insertAdjacentHTML\s*\(|\b(?:setTimeout|setInterval)\s*\(\s*[\x27\x22]", content):
         errors.append(f"{path.relative_to(ROOT)}: unsafe JavaScript sink")
 
 if errors:
