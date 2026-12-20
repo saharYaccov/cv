@@ -1,0 +1,34 @@
+{
+  "assets/img/projects/ai-bi-desktop-automl-01.webp": {
+    "sha256": "a66d7dfdbb347f9892204eb0438645a52f2723071795a363429fc2235930bb3b",
+    "source_sha256": "dbafdf68867f8a6a9d23d0805fc090ea9921eee852d424944ca56e12eb2d7674"
+  },
+  "assets/img/projects/ai-image-classifier-a6650c49.webp": {
+    "sha256": "c9628ac5405a7ebf7305be615f286df68a4a22b0c0eb85eb8af8f0239fd80ac6",
+    "source_sha256": "944ee13e1497128be2a9bc71ad4e0e4b636ac90b017150fe86b21f169580df51"
+  },
+  "assets/img/projects/ai-snake-pathfinding-01.webp": {
+    "sha256": "2defb4548ac3ebad490fb6bd2a9e2638ffe3c9e30d463ebab3df5f3746050229",
+    "source_sha256": "15862ba7e769a5e1f3928724cdf4ab6a3ba85c679014b62dfd384d3ef8491645"
+  },
+  "assets/img/projects/cybersecurity-attack-prediction-75895fa3.webp": {
+    "sha256": "d6cd1841cf8077745e7edd729418dbd4168fe5ac1b8b1123bcec9a2bec2c27c3",
+    "source_sha256": "adbb4bc6607a26ebc572368f013f9db00e79092041b3f418d4221a35f00d924e"
+  },
+  "assets/img/projects/guardian-alert-dashboard-01.webp": {
+    "sha256": "d8f33c3eb42f22482a12f85291fb78a0ac43aa015c1f8281dddc506a1dc22480",
+    "source_sha256": "f0bf9dbebd0e6ca96eb65b6c74185a90427d3fd2c33990468ec50571c491cf80"
+  },
+  "assets/img/projects/llm-research-text-analysis-cb850e54.webp": {
+    "sha256": "426b8078b8d10d445c4b20774c81e22fed24374536d160e318c1d9aa92f55972",
+    "source_sha256": "91571c3d8d5f10a9ac04e749f23ba78c442eb5666c2d2d6250ab4b132ef09b0c"
+  },
+  "assets/img/projects/roof-navigation-rl-01.webp": {
+    "sha256": "2160a28e5dd3a76fb0239d802c8c2d5631bcf221b8adc073013e284af4526dd6",
+    "source_sha256": "28238af8d2af36b556df313d269f108631b4526590f013632753f709218f463b"
+  },
+  "assets/img/projects/seminar-customer-review-clustering-01.webp": {
+    "sha256": "454d41e9acb7b55145d111ba1579ae8b7fc9f2a8f7e60ac95a1f7524e65dc04f",
+    "source_sha256": "3f94a3e2ddfa9359a70c257922318cf25af6b8ef296efdb422e3534b75f2ebf2"
+  }
+}

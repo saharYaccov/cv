@@ -1,5 +1,8 @@
 """Check the published static portfolio for common unsafe changes."""
 from html.parser import HTMLParser
+import hashlib
+import json
+import struct
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
@@ -35,6 +38,12 @@ class PageCheck(HTMLParser):
                 "upgrade-insecure-requests"))
             if "'unsafe-eval'" in policy or "'unsafe-inline'" in policy:
                 self.fail("unsafe CSP directive")
+        if tag == "img":
+            src = attrs.get("src") or ""
+            if not src.startswith("assets/img/") or ".." in src or not (ROOT / src).is_file():
+                self.fail("image must be an existing local asset")
+            if "srcset" in attrs:
+                self.fail("unreviewed image srcset")
         if tag in {"iframe", "object", "embed", "base", "form"}:
             self.fail(f"unexpected <{tag}>")
         if tag == "script" and not attrs.get("src") and attrs.get("type") != "application/ld+json":
@@ -74,6 +83,29 @@ for path in [*ROOT.glob("*.html"), *(ROOT / "assets").rglob("*")]:
         errors.append(f"{path.relative_to(ROOT)}: possible credential")
     if path.suffix.lower() == ".js" and re.search(r"\b(?:eval\s*\(|new\s+Function\s*\(|document\.write\s*\()|\.(?:innerHTML|outerHTML)\s*=|\.insertAdjacentHTML\s*\(|\b(?:setTimeout|setInterval)\s*\(\s*[\x27\x22]", content):
         errors.append(f"{path.relative_to(ROOT)}: unsafe JavaScript sink")
+
+# Project images must match the reviewed raster assets and contain no metadata chunks.
+manifest = json.loads((ROOT / ".github/security/image-hashes.json").read_text())
+for name, entry in manifest.items():
+    path = ROOT / name
+    if not path.is_file():
+        errors.append(f"{name}: missing image")
+        continue
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+        errors.append(f"{name}: image hash mismatch")
+    if data[:4] != b"RIFF" or data[8:12] != b"WEBP" or int.from_bytes(data[4:8], "little") + 8 != len(data):
+        errors.append(f"{name}: invalid WebP container")
+        continue
+    pos = 12
+    while pos + 8 <= len(data):
+        kind = data[pos:pos + 4]
+        size = struct.unpack_from("<I", data, pos + 4)[0]
+        if kind not in {b"VP8 ", b"VP8L", b"VP8X", b"ALPH"}:
+            errors.append(f"{name}: unexpected WebP chunk {kind!r}")
+        pos += 8 + size + (size % 2)
+    if pos != len(data):
+        errors.append(f"{name}: malformed WebP chunks")
 
 if errors:
     raise SystemExit("\n".join(errors))
